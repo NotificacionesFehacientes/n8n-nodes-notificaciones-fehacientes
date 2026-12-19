@@ -67,7 +67,7 @@ test('402, then the same reference again, both fail loudly', async () => {
 	const params = send('sendEmail', 'broke', { recipientEmail: 'to@example.com' });
 	await assert.rejects(run(cred, params), (e) => {
 		assert.equal(e.message, 'Message for saldo_insuficiente');
-		assert.match(e.description, /NEW 'Reference ID'/);
+		assert.match(e.description, /same 'Reference ID'/);
 		return true;
 	});
 	await assert.rejects(run(cred, params), /Nothing was sent/);
