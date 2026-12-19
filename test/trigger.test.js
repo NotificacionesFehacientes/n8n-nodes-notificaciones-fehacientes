@@ -66,7 +66,10 @@ const event = (id, name = 'entregado') =>
 
 test('a valid signature starts the workflow', async () => {
 	const body = event('1');
-	assert.equal((await post(body, sign(body))).status, 200);
+	const response = await post(body, sign(body));
+	assert.equal(response.status, 200);
+	// n8n 2.x answers the literal "firstEntryJson" unless the node sets webhookResponse
+	assert.deepEqual(await response.json(), { received: true });
 	assert.equal(started.at(-1).referencia_cliente, 'facturación-1');
 });
 

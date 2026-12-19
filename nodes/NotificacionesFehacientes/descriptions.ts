@@ -57,7 +57,8 @@ export const properties: INodeProperties[] = [
 				name: 'Request Notarial Testimony',
 				value: 'sendTestimony',
 				action: 'Request a notarial testimony',
-				description: 'Ask a notary to issue a testimony of a PDF. Uses credits.',
+				description:
+					'Ask a notary to issue a testimony of a PDF, usually the certificate of an earlier shipment. Uses credits.',
 			},
 			{
 				name: 'Send Burofax (Postal Letter)',

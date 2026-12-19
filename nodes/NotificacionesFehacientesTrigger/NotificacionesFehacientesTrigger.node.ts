@@ -40,6 +40,8 @@ export class NotificacionesFehacientesTrigger implements INodeType {
 				name: 'default',
 				httpMethod: 'POST',
 				responseMode: 'onReceived',
+				// Without it n8n answers the literal text "firstEntryJson" instead of webhookResponse
+				responseData: '',
 				path: 'webhook',
 			},
 		],
@@ -133,6 +135,9 @@ export class NotificacionesFehacientesTrigger implements INodeType {
 			staticData.seen = [...seen, eventId].slice(-REMEMBERED_EVENTS);
 		}
 
-		return { workflowData: [this.helpers.returnJsonArray(body)] };
+		return {
+			workflowData: [this.helpers.returnJsonArray(body)],
+			webhookResponse: { received: true },
+		};
 	}
 }
