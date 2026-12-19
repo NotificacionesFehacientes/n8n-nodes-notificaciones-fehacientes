@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Publish as a public package (0.1.0 never reached npm).
+
 ## 0.1.0
 
 - Trigger: answer `{"received":true}` when a workflow starts. n8n 2.50 answered the literal text `firstEntryJson` (found loading the node in a real n8n 2.50.16 against a fake API).
