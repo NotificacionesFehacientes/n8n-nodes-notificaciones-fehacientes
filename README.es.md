@@ -50,7 +50,7 @@ En [`examples/`](examples): factura impagada → burofax, recordatorio de pago p
 
 - **No hay entorno de pruebas:** cada envío es real y se cobra. Haz el primero a una dirección tuya.
 - **Reference ID** evita envíos dobles: si repites una referencia, no se envía ni se cobra otra vez (`duplicado: true`). Constrúyela con tus datos (número de factura), no con el ID de ejecución.
-- Tras un `402` (sin saldo), recarga y usa una referencia nueva. Tras un fallo de red o un `5xx`, repite con la misma.
+- Tras un `402` (sin saldo), recarga y repite con la misma referencia (si ya lo reenviaste con otra, no repitas la original). Tras un fallo de red o un `5xx`, repite con la misma.
 - Límite: 120 peticiones por minuto y clave.
 - **Alcance legal:** NF genera actas con sello electrónico cualificado y sello de tiempo cualificado, pero **no** es un servicio de entrega electrónica certificada cualificado (QERDS) según eIDAS. La prueba la valora el juez. Consulta con tu abogado qué canal necesita tu caso.
 

@@ -82,7 +82,7 @@ Import them from the menu **Import from File** in the n8n editor. They are inact
 
 - **There is no sandbox.** Every send is real and paid. Send your first one to your own address.
 - **Reference ID** is your idempotency key. Repeating it returns the original response with `duplicado: true` and nothing is sent or charged again. Build it from your data (for example the invoice number), not from the execution ID.
-- After a `402` (not enough credits) that reference stays tied to the rejected request: top up and use a new one.
+- After a `402` (not enough credits) top up and retry with the same reference. If you already resent it under another one, do not reuse the original.
 - After a network failure or a `5xx`, retry with the **same** reference.
 - Rate limit: 120 requests per minute per key. For large batches use **Loop Over Items** with a **Wait** node.
 - As an AI agent tool, the send operations spend credits. Add a human approval step.

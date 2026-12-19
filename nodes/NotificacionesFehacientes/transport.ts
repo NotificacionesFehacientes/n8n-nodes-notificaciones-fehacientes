@@ -30,7 +30,7 @@ function errorBody(body: unknown): IDataObject {
 function hint(status: number, code: string, retryAfter: string): string {
 	if (status === 401 || status === 403) return "Check the 'API Key' in the credential.";
 	if (status === 402) {
-		return "Top up credits in the Notificaciones Fehacientes portal, then use a NEW 'Reference ID': this one is now tied to the rejected request.";
+		return "Top up credits in the Notificaciones Fehacientes portal, then run again with the same 'Reference ID'. If you already resent it under another ID, do not reuse this one.";
 	}
 	if (status === 429) {
 		return `The limit is 120 requests per minute per key. Wait ${retryAfter || 'a few'} seconds and retry.`;
