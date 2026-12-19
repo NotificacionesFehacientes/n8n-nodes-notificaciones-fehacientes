@@ -1,0 +1,29 @@
+{
+	"node": "n8n-nodes-notificaciones-fehacientes.notificacionesFehacientesTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Finance & Accounting"],
+	"alias": [
+		"burofax",
+		"certified email",
+		"certified sms",
+		"registered letter",
+		"email certificado",
+		"sms certificado",
+		"carta certificada",
+		"impago",
+		"Spain"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/NotificacionesFehacientes/n8n-nodes-notificaciones-fehacientes#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/NotificacionesFehacientes/n8n-nodes-notificaciones-fehacientes#readme"
+			}
+		]
+	}
+}

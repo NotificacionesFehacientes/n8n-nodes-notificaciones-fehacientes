@@ -1,0 +1,73 @@
+{
+  "name": "Delivered → download the evidence certificate (Notificaciones Fehacientes)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Delivered → download the certificate\nAsk Notificaciones Fehacientes to register the **Production URL** of the trigger, save the signing secret in the credential and activate the workflow. Add your storage node (Drive, S3, email…) after the download.",
+        "width": 520,
+        "height": 200
+      },
+      "id": "4ce686b9-f578-5b62-9cee-002faefb12da",
+      "name": "Read me first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "events": [
+          "entregado"
+        ]
+      },
+      "id": "2a345f57-f3bc-5f62-9006-139cdc51a7b4",
+      "name": "On delivered",
+      "type": "n8n-nodes-notificaciones-fehacientes.notificacionesFehacientesTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5e631e8d-6e75-4bca-8f26-26692eec9804"
+    },
+    {
+      "parameters": {
+        "resource": "document",
+        "operation": "download",
+        "shipmentId": "={{ $json.id }}",
+        "documentType": "={{ ({ postal: 'acta_final', testimonio: 'testimonio' })[$json.producto] || 'acta_entrega' }}"
+      },
+      "id": "071faec2-61d0-552a-982c-58ada2b7b0e3",
+      "name": "Download certificate",
+      "type": "n8n-nodes-notificaciones-fehacientes.notificacionesFehacientes",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "On delivered": {
+      "main": [
+        [
+          {
+            "node": "Download certificate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

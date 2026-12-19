@@ -1,0 +1,164 @@
+{
+  "name": "Payment reminder by certified email (Notificaciones Fehacientes)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Payment reminder by certified email\n**Every successful run sends a REAL message and spends credits.** Replace the sample data and test with your own email address.",
+        "width": 520,
+        "height": 200
+      },
+      "id": "4ce686b9-f578-5b62-9cee-002faefb12da",
+      "name": "Read me first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "14e904f3-d6b7-53b2-83e0-e7fd2a95ad34",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "invoiceNumber",
+              "name": "invoiceNumber",
+              "type": "string",
+              "value": "2026-0042"
+            },
+            {
+              "id": "letterUrl",
+              "name": "letterUrl",
+              "type": "string",
+              "value": "https://example.com/reminder.pdf"
+            },
+            {
+              "id": "myCompany",
+              "name": "myCompany",
+              "type": "string",
+              "value": "My Company SL"
+            },
+            {
+              "id": "myEmail",
+              "name": "myEmail",
+              "type": "string",
+              "value": "billing@example.com"
+            },
+            {
+              "id": "customerName",
+              "name": "customerName",
+              "type": "string",
+              "value": "Sample Customer"
+            },
+            {
+              "id": "customerEmail",
+              "name": "customerEmail",
+              "type": "string",
+              "value": "customer@example.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0df7326c-9213-50bc-b150-e664a9f8cd00",
+      "name": "Invoice data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Invoice data').item.json.letterUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "b838f74a-9fff-5bc5-9ad6-428e23a929cd",
+      "name": "Download PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "shipment",
+        "operation": "sendEmail",
+        "referenceId": "=invoice-{{ $('Invoice data').item.json.invoiceNumber }}-reminder",
+        "senderCompany": "={{ $('Invoice data').item.json.myCompany }}",
+        "senderEmail": "={{ $('Invoice data').item.json.myEmail }}",
+        "recipientName": "={{ $('Invoice data').item.json.customerName }}",
+        "recipientEmail": "={{ $('Invoice data').item.json.customerEmail }}"
+      },
+      "id": "f5e649ed-8a25-5eae-a3e9-1024cdd09cf4",
+      "name": "Send certified email",
+      "type": "n8n-nodes-notificaciones-fehacientes.notificacionesFehacientes",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Invoice data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invoice data": {
+      "main": [
+        [
+          {
+            "node": "Download PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download PDF": {
+      "main": [
+        [
+          {
+            "node": "Send certified email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

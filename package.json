@@ -1,0 +1,63 @@
+{
+  "name": "n8n-nodes-notificaciones-fehacientes",
+  "version": "0.1.0",
+  "description": "n8n community node for Notificaciones Fehacientes (Spain): send burofax postal letters, certified email, certified SMS and notarial testimony; track status, download evidence PDFs and receive signed webhooks.",
+  "license": "MIT",
+  "homepage": "https://www.notificacionesfehacientes.es/api",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "burofax",
+    "burofax online",
+    "email certificado",
+    "sms certificado",
+    "notificaciones fehacientes",
+    "certified email",
+    "registered letter",
+    "eidas",
+    "spain",
+    "debt collection",
+    "reclamacion de impagos"
+  ],
+  "author": {
+    "name": "Notificaciones Fehacientes",
+    "email": "clientes@notificacionesfehacientes.es"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NotificacionesFehacientes/n8n-nodes-notificaciones-fehacientes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NotificacionesFehacientes/n8n-nodes-notificaciones-fehacientes/issues"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test test/*.test.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": ["dist", "!dist/tsconfig.tsbuildinfo"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": ["dist/credentials/NotificacionesFehacientesApi.credentials.js"],
+    "nodes": [
+      "dist/nodes/NotificacionesFehacientes/NotificacionesFehacientes.node.js",
+      "dist/nodes/NotificacionesFehacientesTrigger/NotificacionesFehacientesTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.6.5",
+    "eslint": "9.39.4",
+    "prettier": "3.8.3",
+    "release-it": "21.2.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

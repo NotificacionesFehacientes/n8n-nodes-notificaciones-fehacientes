@@ -1,0 +1,206 @@
+{
+  "name": "Unpaid invoice → burofax (Notificaciones Fehacientes)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Unpaid invoice → burofax\n**Every successful run posts a REAL letter and spends credits.** There is no sandbox: replace the sample data and send the first one to your own address.\n\nReplace *Invoice data* with your ERP or spreadsheet, and `letterUrl` with the PDF of your payment demand. Select your credential in the burofax node.",
+        "width": 520,
+        "height": 200
+      },
+      "id": "4ce686b9-f578-5b62-9cee-002faefb12da",
+      "name": "Read me first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "14e904f3-d6b7-53b2-83e0-e7fd2a95ad34",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "invoiceNumber",
+              "name": "invoiceNumber",
+              "type": "string",
+              "value": "2026-0042"
+            },
+            {
+              "id": "letterUrl",
+              "name": "letterUrl",
+              "type": "string",
+              "value": "https://example.com/payment-demand.pdf"
+            },
+            {
+              "id": "myCompany",
+              "name": "myCompany",
+              "type": "string",
+              "value": "My Company SL"
+            },
+            {
+              "id": "myEmail",
+              "name": "myEmail",
+              "type": "string",
+              "value": "billing@example.com"
+            },
+            {
+              "id": "myAddress",
+              "name": "myAddress",
+              "type": "string",
+              "value": "Calle Mayor 1"
+            },
+            {
+              "id": "myPostalCode",
+              "name": "myPostalCode",
+              "type": "string",
+              "value": "28001"
+            },
+            {
+              "id": "myCity",
+              "name": "myCity",
+              "type": "string",
+              "value": "Madrid"
+            },
+            {
+              "id": "debtorName",
+              "name": "debtorName",
+              "type": "string",
+              "value": "Sample Debtor SL"
+            },
+            {
+              "id": "debtorStreet",
+              "name": "debtorStreet",
+              "type": "string",
+              "value": "Alcalá"
+            },
+            {
+              "id": "debtorNumber",
+              "name": "debtorNumber",
+              "type": "string",
+              "value": "10"
+            },
+            {
+              "id": "debtorPostalCode",
+              "name": "debtorPostalCode",
+              "type": "string",
+              "value": "28014"
+            },
+            {
+              "id": "debtorCity",
+              "name": "debtorCity",
+              "type": "string",
+              "value": "Madrid"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0df7326c-9213-50bc-b150-e664a9f8cd00",
+      "name": "Invoice data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Invoice data').item.json.letterUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "b838f74a-9fff-5bc5-9ad6-428e23a929cd",
+      "name": "Download PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "shipment",
+        "operation": "sendPostal",
+        "referenceId": "=invoice-{{ $('Invoice data').item.json.invoiceNumber }}-burofax",
+        "senderCompany": "={{ $('Invoice data').item.json.myCompany }}",
+        "senderEmail": "={{ $('Invoice data').item.json.myEmail }}",
+        "senderAddress": "={{ $('Invoice data').item.json.myAddress }}",
+        "senderPostalCode": "={{ $('Invoice data').item.json.myPostalCode }}",
+        "senderCity": "={{ $('Invoice data').item.json.myCity }}",
+        "recipientCompany": "={{ $('Invoice data').item.json.debtorName }}",
+        "recipientStreet": "={{ $('Invoice data').item.json.debtorStreet }}",
+        "recipientNumber": "={{ $('Invoice data').item.json.debtorNumber }}",
+        "recipientPostalCode": "={{ $('Invoice data').item.json.debtorPostalCode }}",
+        "recipientCity": "={{ $('Invoice data').item.json.debtorCity }}"
+      },
+      "id": "39872091-3dde-5241-824e-e7e8756ac1aa",
+      "name": "Send burofax",
+      "type": "n8n-nodes-notificaciones-fehacientes.notificacionesFehacientes",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Invoice data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invoice data": {
+      "main": [
+        [
+          {
+            "node": "Download PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download PDF": {
+      "main": [
+        [
+          {
+            "node": "Send burofax",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
