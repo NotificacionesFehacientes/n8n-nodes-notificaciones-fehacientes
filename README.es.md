@@ -48,7 +48,7 @@ En [`examples/`](examples): factura impagada → burofax, recordatorio de pago p
 
 ## Antes de usarlo
 
-- **No hay entorno de pruebas:** cada envío es real y se cobra. Haz el primero a una dirección tuya.
+- **Entorno de pruebas gratuito:** pide una clave `nfk_test_…` y ponla en la credencial. No se envía ni se cobra nada, los envíos acaban entregados en unos 30 segundos y las actas son de ejemplo, sin validez legal. Con una clave `nfk_live_…` cada envío es real y se cobra.
 - **Reference ID** evita envíos dobles: si repites una referencia, no se envía ni se cobra otra vez (`duplicado: true`). Constrúyela con tus datos (número de factura), no con el ID de ejecución.
 - Tras un `402` (sin saldo), recarga y repite con la misma referencia (si ya lo reenviaste con otra, no repitas la original). Tras un fallo de red o un `5xx`, repite con la misma.
 - Límite: 120 peticiones por minuto y clave.

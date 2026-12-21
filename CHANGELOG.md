@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Docs: free sandbox with `nfk_test_` keys. No code changes.
+
 ## 0.1.1
 
 - Publish as a public package (0.1.0 never reached npm).

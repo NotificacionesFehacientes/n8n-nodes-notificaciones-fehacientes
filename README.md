@@ -80,7 +80,7 @@ Import them from the menu **Import from File** in the n8n editor. They are inact
 
 ## Good to know
 
-- **There is no sandbox.** Every send is real and paid. Send your first one to your own address.
+- **Free sandbox.** Ask for a test key (`nfk_test_…`) and use it in the credential: nothing is sent or charged, shipments end as delivered in about 30 seconds and the certificates are samples with no legal value. With a live key (`nfk_live_…`) every send is real and paid.
 - **Reference ID** is your idempotency key. Repeating it returns the original response with `duplicado: true` and nothing is sent or charged again. Build it from your data (for example the invoice number), not from the execution ID.
 - After a `402` (not enough credits) top up and retry with the same reference. If you already resent it under another one, do not reuse the original.
 - After a network failure or a `5xx`, retry with the **same** reference.

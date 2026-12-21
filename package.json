@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-notificaciones-fehacientes",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n community node for Notificaciones Fehacientes (Spain): send burofax postal letters, certified email, certified SMS and notarial testimony; track status, download evidence PDFs and receive signed webhooks.",
   "license": "MIT",
   "homepage": "https://www.notificacionesfehacientes.es/api",
